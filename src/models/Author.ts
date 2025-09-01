@@ -1,6 +1,6 @@
 import { model, Schema } from "mongoose";
 const authorSchema = new Schema({
-  Name: { type: String, required: true },
+  name: { type: String, required: true },
   country: { type: String, required: true },
   books: [{ type: Schema.ObjectId, ref: "Book" }],
 });

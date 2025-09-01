@@ -1,10 +1,8 @@
 import { connect } from "mongoose";
-
+import { config } from "./config";
 const connectDb = async () => {
   try {
-    const { connection } = await connect(
-      "mongodb+srv://nawaf:ZszMBhDCd4nA@cluster0.nmyldjh.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
-    );
+    const { connection } = await connect(config.MONGO_DB_CONN);
     console.log(connection.host);
   } catch (error) {
     console.log(error, "something went wrong");

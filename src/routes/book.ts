@@ -1,7 +1,17 @@
 import express from "express";
-import { getAllBookss, createbook } from "../controllers/book";
+import {
+  getAllBooks,
+  createBook,
+  updateBook,
+  deleteBook,
+  getBookById,
+} from "../controllers/book";
+import { upload } from "../middlewares/multer";
 
 const router = express.Router();
-router.get("/", getAllBookss);
-router.post("/", createbook);
+router.get("/", getAllBooks);
+router.post("/", upload.single("image"), createBook);
+router.get("/:id", getBookById);
+router.put("/:id", updateBook);
+router.delete("/:id", deleteBook);
 export default router;
